@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Medical Summary PDF Intake Schema",
+  "description": "结构化病史摘要输入规范。供 AI 在整理患者提供的事实后生成可打印、跨预览器一致的中文就诊病史摘要 PDF。任何缺失字段请标注「未提供」或留空，切勿编造。",
+  "type": "object",
+  "required": ["meta", "chief_complaint", "summary_points", "visits"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "updated_at"],
+      "properties": {
+        "title": { "type": "string", "description": "文档主标题，建议简洁概括核心症状，如：反复上腹胀满就诊病史摘要" },
+        "subtitle": { "type": "string", "description": "副标题，如：门诊随访一页/两页速览（仅供就诊沟通使用）" },
+        "updated_at": { "type": "string", "description": "更新日期，建议 YYYY 年 M 月 D 日" },
+        "patient_label": { "type": "string", "description": "可选脱敏称谓，如：林某（女，32 岁）；避免写身份证号、手机号、住址" },
+        "purpose": { "type": "string", "description": "就诊目的，如：消化内科复诊，评估用药两周后症状变化" },
+        "allergies": { "type": "string", "description": "药物/食物过敏史，无已知过敏写「无已知」，未确认写「未提供」" },
+        "footer_note": { "type": "string", "description": "页脚提示语" },
+        "demo_watermark": { "type": "boolean", "description": "是否为虚构演示数据；true 时在标题旁显示「虚构示例」标记" }
+      }
+    },
+    "chief_complaint": {
+      "type": "string",
+      "description": "一句话主诉（含核心症状、持续时间与主要诱因，不夹杂臆测诊断）"
+    },
+    "summary_points": {
+      "type": "array",
+      "description": "给医生 15 秒扫读的核心摘要要点（3–6 条为宜）",
+      "items": {
+        "type": "object",
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" }
+        }
+      }
+    },
+    "symptoms_detail": {
+      "type": "array",
+      "description": "病程与症状特征（发作频率、持续时长、加重/缓解因素、伴随与阴性症状）",
+      "items": {
+        "type": "object",
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" }
+        }
+      }
+    },
+    "visits": {
+      "type": "array",
+      "description": "按时间升序或降序排列的既往就诊与用药记录",
+      "items": {
+        "type": "object",
+        "required": ["date", "prescription", "feedback"],
+        "properties": {
+          "date": { "type": "string", "description": "完整年份日期，如 2025 年 1 月 12 日" },
+          "hospital": { "type": "string", "description": "就诊医院及科室（如：示例社区卫生服务中心 / 消化内科）" },
+          "prescription": { "type": "string", "description": "处方/方案原文（保留用户提供的药名、规格、频次与疗程，勿自行增删）" },
+          "feedback": { "type": "string", "description": "患者实际用药感受与疗效反馈；刚开药写「刚开药，暂无法评价疗效」" }
+        }
+      }
+    },
+    "exams": {
+      "type": "array",
+      "description": "关键检查与检验结果",
+      "items": {
+        "type": "object",
+        "required": ["date", "item", "result"],
+        "properties": {
+          "date": { "type": "string" },
+          "hospital": { "type": "string" },
+          "item": { "type": "string", "description": "检查/检验项目名称" },
+          "result": { "type": "string", "description": "结果原文及单位/参考范围（勿擅自解读异常）" },
+          "note": { "type": "string", "description": "可选补充说明" }
+        }
+      }
+    },
+    "doctor_questions": {
+      "type": "array",
+      "description": "本次就诊最想向医生确认的问题（2–5 条）",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Generated outputs and PDFs (never commit real medical summaries)
+/output/
+*.pdf
+*_audit.json
+content_audit.json
+
+# Personal intake files (keep only fictional examples in git)
+intake.json
+my_*.json
+*.local.json
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS, editor, and archives
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.zip
